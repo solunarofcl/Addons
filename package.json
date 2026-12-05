@@ -1,0 +1,20 @@
+{
+  "name": "solunar-addons",
+  "version": "2.0.0",
+  "description": "Standalone CSS addons for Solunar Discord themes.",
+  "license": "MIT",
+  "author": "frozenofcl",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/solunarofcl/Addons.git"
+  },
+  "scripts": {
+    "build": "sass src:. --load-path=src --style=expanded --no-source-map && postcss *.css -d . -u autoprefixer --no-map"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.5.1",
+    "postcss-cli": "^10.1.0",
+    "sass": "^1.83.4"
+  }
+}

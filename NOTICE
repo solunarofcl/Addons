@@ -1,0 +1,16 @@
+Solunar
+Copyright (c) 2026 frozenofcl
+
+This project includes and builds upon SCSS source files, addons, and assets
+originally created by the ClearVision Team (https://github.com/ClearVision):
+- ClearVision-v7 (https://github.com/ClearVision/ClearVision-v7)
+- ClearVision website assets (https://github.com/ClearVision/clearvision.github.io)
+
+Those upstream components are licensed under the Apache License, Version 2.0
+(see LICENSE-CLEARVISION in this repository).
+
+Modifications made in Solunar:
+- Rebranded theme metadata, keyframe names, and custom watermark styling.
+- Embedded SVG icon assets directly as data URIs and hosted image assets
+  locally so Solunar runs completely standalone without external ClearVision
+  CDN dependencies.
