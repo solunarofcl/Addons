@@ -7,7 +7,7 @@ Optional standalone CSS add-ons designed for **[Solunar](https://github.com/solu
 ### 1. Gradients (`gradients.css`)
 Adds smooth customizable gradient accents across selected channels, buttons, and highlights.
 ```css
-@import url("https://cdn.jsdelivr.net/gh/solunarofcl/Addons@v2/gradients.css");
+@import url("https://cdn.jsdelivr.net/gh/solunarofcl/Addons@refs/heads/v2/gradients.css");
 
 :root {
   --gradient-color1: var(--main-color);
@@ -19,7 +19,7 @@ Adds smooth customizable gradient accents across selected channels, buttons, and
 ### 2. Server Size (`serversize.css`)
 Customize the Discord server/guild icon and folder sizes.
 ```css
-@import url("https://cdn.jsdelivr.net/gh/solunarofcl/Addons@v2/serversize.css");
+@import url("https://cdn.jsdelivr.net/gh/solunarofcl/Addons@refs/heads/v2/serversize.css");
 
 :root {
   --server-size: 48px;
