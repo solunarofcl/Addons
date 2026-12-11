@@ -1,11 +1,13 @@
-# ✨ Solunar Addons
+# ✨ Solunar Addons (`v2`)
 
-Optional standalone CSS add-ons designed for **[Solunar](https://github.com/solunarofcl/Solunar)** and **[Solunar Themes](https://github.com/solunarofcl/Themes)**.
+Clean-room standalone CSS add-ons built specifically for **[Solunar v2](https://github.com/solunarofcl/Solunar/tree/v2)** and **[Solunar Themes v2](https://github.com/solunarofcl/Themes/tree/v2)**.
+
+> Using legacy Solunar `v1`? See the [`main`](https://github.com/solunarofcl/Addons/tree/main) branch instead.
 
 ## Available Addons
 
 ### 1. Gradients (`gradients.css`)
-Adds smooth customizable gradient accents across selected channels, buttons, and highlights.
+Adds customizable gradient accents across selected channel sweeps, vertical section ticks, buttons, sliders, and indicators.
 ```css
 @import url("https://cdn.jsdelivr.net/gh/solunarofcl/Addons@refs/heads/v2/gradients.css");
 
@@ -17,7 +19,7 @@ Adds smooth customizable gradient accents across selected channels, buttons, and
 ```
 
 ### 2. Server Size (`serversize.css`)
-Customize the Discord server/guild icon and folder sizes.
+Customize Discord guild rail icon and folder dimensions.
 ```css
 @import url("https://cdn.jsdelivr.net/gh/solunarofcl/Addons@refs/heads/v2/serversize.css");
 
@@ -26,7 +28,7 @@ Customize the Discord server/guild icon and folder sizes.
 }
 ```
 
-> Place addon `@import` rules **above** your main theme `@import` or in your Custom CSS editor.
+> Place addon `@import` rules **after** your palette/main theme `@import` or inside your Custom CSS editor.
 
 ## Building Locally
 
@@ -35,5 +37,5 @@ npm install
 npm run build
 ```
 
-## License & Attribution
-Licensed under [MIT](LICENSE). Adapted from ClearVision Addons by Nyx / ClearVision Team under [Apache License 2.0](LICENSE-CLEARVISION) (see [NOTICE](NOTICE)).
+## License
+Licensed under [MIT](LICENSE).

@@ -1,0 +1,60 @@
+@use 'sass:list';
+@use 'sass:string';
+
+$theme-light: '.theme-light';
+$theme-dark: '.theme-dark';
+$theme-darker: '.theme-darker';
+$theme-midnight: '.theme-midnight';
+$themes-surface: ':is(.theme-light, .theme-dark)';
+$themes-darks: ':is(.theme-dark, .theme-darker, .theme-midnight)';
+$themes-all: ':is(.theme-light, .theme-dark, .theme-darker, .theme-midnight)';
+
+@function _strict($name) {
+  @return string.length($name) <= 10 or string.index($name, '-') != null or string.index($name, '_') != null;
+}
+
+/// Matches a Discord CSS Module token cleanly regardless of webpack hash suffix.
+/// Short/hyphenated tokens use strict token-boundary matching; long camelCase tokens stay compact.
+@function dc($name) {
+  @if _strict($name) {
+    @return ':is([class^="#{$name}_"], [class*=" #{$name}_"])';
+  }
+  @return '[class*="#{$name}_"]';
+}
+
+/// Matches any of the supplied class prefixes within a single selector.
+@function dc-any($names...) {
+  $parts: ();
+  @each $name in $names {
+    @if _strict($name) {
+      $parts: list.append($parts, '[class^="#{$name}_"]', comma);
+      $parts: list.append($parts, '[class*=" #{$name}_"]', comma);
+    } @else {
+      $parts: list.append($parts, '[class*="#{$name}_"]', comma);
+    }
+  }
+  @return ':is(#{$parts})';
+}
+
+/// Zero-specificity matcher for baseline structural resets.
+@function dc-where($names...) {
+  $parts: ();
+  @each $name in $names {
+    @if _strict($name) {
+      $parts: list.append($parts, '[class^="#{$name}_"]', comma);
+      $parts: list.append($parts, '[class*=" #{$name}_"]', comma);
+    } @else {
+      $parts: list.append($parts, '[class*="#{$name}_"]', comma);
+    }
+  }
+  @return ':where(#{$parts})';
+}
+
+/// Compound matcher requiring every specified prefix token on the same element.
+@function dc-all($names...) {
+  $sel: '';
+  @each $name in $names {
+    $sel: '#{$sel}#{dc($name)}';
+  }
+  @return $sel;
+}

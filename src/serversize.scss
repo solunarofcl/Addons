@@ -1,33 +1,22 @@
-@use 'backend/classes' as *;
+@use 'core/selectors' as *;
 
 /**
  * @name Solunar Add-on: Server Size
  * @author frozenofcl
  * @version 2.0.0
- * @description Server Size add-on for Solunar (adapted from ClearVision Addons by Nyx / ClearVision Team), make sure this is added first!
+ * @description Clean-room customizable guild rail icon & folder sizing add-on for Solunar v2.
  * @source https://github.com/solunarofcl/Addons
  */
 
-/*add the contents of the root below into the root of of your theme file or copy the entire root below into the bottom of your theme
-
 :root {
   --server-size: 48px;
-}
-
-*/
-
-/* ### Server Size for Solunar (originally ClearVision v7 by Nyx) ### */
-:root {
-  --server-size: 48px;
+  --solunar-guildbar-native: 40;
 }
 
 $size: var(--server-size);
 $native: var(--solunar-guildbar-native);
 $scaled: 'var(--server-size) / var(--solunar-guildbar-native)';
 
-:root {
-  --solunar-guildbar-native: 40;
-}
 .refresh-fast-follow-avatars:is(.density-cozy, .density-default) {
   --solunar-guildbar-native: 44;
 }
@@ -38,71 +27,80 @@ $scaled: 'var(--server-size) / var(--solunar-guildbar-native)';
   --guildbar-folder-size: calc(#{$size} * 1.2) !important;
 }
 
-/*actual server icon*/
-#{c(guildList serverWrapper)}:has(> #{c(guildList serverWrapperSVGShift)}) {
-  width: $size !important;
-  height: $size !important;
-}
-#{c(guildList serverWrapper)}:has(> #{c(guildList serverWrapperSVG)}:not(#{c(guildList serverWrapperSVGShift)})) {
-  width: var(--guildbar-folder-size) !important;
-  height: var(--guildbar-folder-size) !important;
-}
-.refresh-fast-follow-avatars #{c(guildList serverWrapper)}:has(> #{c(guildList serverWrapperSVG)}:not(#{c(guildList serverWrapperSVGShift)})) {
-  width: var(--guildbar-avatar-size) !important;
-  height: var(--guildbar-avatar-size) !important;
-}
-#{c(guildList serverWrapperSVG)}#{c(guildList serverWrapperSVGShift)} {
-  width: calc(#{$size} * (#{$native} + 8) / #{$native});
-  height: calc(#{$size} * (#{$native} + 8) / #{$native});
-  top: calc(#{$size} * -4 / #{$native});
-  inset-inline-start: calc(#{$size} * -4 / #{$native});
-}
-#{c(guildList serverWrapperSVG)}:not(#{c(guildList serverWrapperSVGShift)}) {
-  width: 100%;
-  height: 100%;
-}
-#{c(guildList serverWrapperSVG)} foreignObject {
-  --guildbar-avatar-size: calc(#{$native} * 1px);
-  --guildbar-folder-size: calc((#{$native} + 8) * 1px);
-}
+:is(#{dc(guilds)}, nav:has([data-list-id='guildsnav']), nav#{dc(wrapper)}:has(#{dc(tree)})) {
+  // Server & folder icons
+  #{dc(wrapper)}:has(> #{dc(shiftSVG)}) {
+    width: $size !important;
+    height: $size !important;
+  }
 
-/*UNREAD/SELECTED INDICATOR*/
-/*wrapper*/
-#{c(guildList pillWrapper)} {
-  width: calc(#{$size} / 5);
-}
-/*actual color*/
-#{c(guildList listItem)} #{c(guildList pillItem)} {
-  width: calc(#{$size} / 5);
-  height: calc(#{$size} / 5);
-  margin-inline-start: calc(#{$size} / -10);
-  &#{c(guildList pillHovered)} {
-    height: calc(#{$size} / 2);
+  #{dc(wrapper)}:has(> #{dc(svg)}:not(#{dc(shiftSVG)})) {
+    width: var(--guildbar-folder-size) !important;
+    height: var(--guildbar-folder-size) !important;
   }
-  /*currently selected*/
-  &#{c(guildList pillSelected)} {
-    height: $size;
-  }
-}
 
-/*the folder bg height lol*/
-#{c(guildList folder)}#{c(guildList folderExpanded)} #{c(guildList folderGuildsList)}[style*='height'] {
-  height: auto !important;
-}
+  .refresh-fast-follow-avatars & #{dc(wrapper)}:has(> #{dc(svg)}:not(#{dc(shiftSVG)})),
+  .refresh-fast-follow-avatars#{dc(wrapper)} & #{dc(wrapper)}:has(> #{dc(svg)}:not(#{dc(shiftSVG)})) {
+    width: var(--guildbar-avatar-size) !important;
+    height: var(--guildbar-avatar-size) !important;
+  }
 
-/*ping icon*/
-#{c(guildList listItem)} :is(#{c(guildList lowerBadge)}, #{c(guildList upperBadge)}) {
-  #{c(badges base)} {
-    min-width: calc(16px * #{$scaled});
-    height: calc(16px * #{$scaled});
-    min-height: calc(16px * #{$scaled});
-    font-size: calc(12px * #{$scaled});
+  #{dc(svg)}#{dc(shiftSVG)} {
+    width: calc(#{$size} * (#{$native} + 8) / #{$native});
+    height: calc(#{$size} * (#{$native} + 8) / #{$native});
+    top: calc(#{$size} * -4 / #{$native});
+    inset-inline-start: calc(#{$size} * -4 / #{$native});
   }
-  #{c(guildList iconBadge)} {
-    width: calc(16px * #{$scaled});
+
+  #{dc(svg)}:not(#{dc(shiftSVG)}) {
+    width: 100%;
+    height: 100%;
   }
-  /*keep it round because border-radius 8 only works when the width is 16 lol*/
-  #{c(badges baseShapeRound)} {
-    border-radius: 100%;
+
+  #{dc(svg)} foreignObject {
+    --guildbar-avatar-size: calc(#{$native} * 1px);
+    --guildbar-folder-size: calc((#{$native} + 8) * 1px);
+  }
+
+  // Unread & selected indicator pills
+  #{dc(listItem)} > :is(#{dc(pill)}, #{dc(wrapper)}:has(> #{dc(item)})) {
+    width: calc(#{$size} / 5);
+
+    > #{dc(item)} {
+      width: calc(#{$size} / 5);
+      height: calc(#{$size} / 5);
+      margin-inline-start: calc(#{$size} / -10);
+
+      &#{dc(hovered)} {
+        height: calc(#{$size} / 2);
+      }
+
+      &#{dc(selected)} {
+        height: $size;
+      }
+    }
+  }
+
+  // Expanded folder container height
+  #{dc(folderGroup)}#{dc(isExpanded)} #{dc(folderGuildsList)}[style*='height'] {
+    height: auto !important;
+  }
+
+  // Scaled mention & voice badges
+  #{dc(listItem)} :is(#{dc(lowerBadge)}, #{dc(upperBadge)}) {
+    #{dc(base)} {
+      min-width: calc(16px * #{$scaled});
+      height: calc(16px * #{$scaled});
+      min-height: calc(16px * #{$scaled});
+      font-size: calc(12px * #{$scaled});
+    }
+
+    #{dc(iconBadge)} {
+      width: calc(16px * #{$scaled});
+    }
+
+    #{dc(baseShapeRound)} {
+      border-radius: 100%;
+    }
   }
 }

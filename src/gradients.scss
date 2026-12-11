@@ -1,157 +1,118 @@
-@use 'backend/classes' as *;
+@use 'core/selectors' as *;
 
 /**
  * @name Solunar Add-on: Gradients
  * @author frozenofcl
  * @version 2.0.0
- * @description Gradient add-on for Solunar (adapted from ClearVision Addons by Nyx / ClearVision Team), make sure this is added first!
+ * @description Clean-room gradient accents add-on for Solunar v2 glassmorphism. Place before your theme import.
  * @source https://github.com/solunarofcl/Addons
  */
 
-/*add the contents of the root below into the root of of your theme file or copy the entire root below into the bottom of your theme
-
 :root {
-	--gradient-color1: var(--main-color);
-	--gradient-color2: var(--hover-color);
-	--gradient-direction: 130deg;
-}
-
-*/
-
-/* ### Gradients for Solunar (originally ClearVision v7 by Nyx) ### */
-:root {
-  /* Gradients */
-  --gradient-color1: var(--main-color); /* primary color [default: var(--main-color) */
-  --gradient-color2: var(--hover-color); /* secondary color [default: var(--hover-color) */
-  --gradient-direction: 130deg; /* angle of gradient [default: 130deg] */
+  --gradient-color1: var(--main-color);
+  --gradient-color2: var(--hover-color);
+  --gradient-direction: 130deg;
 }
 
 $gradient: linear-gradient(var(--gradient-direction), var(--gradient-color1), var(--gradient-color2));
-$dark: ':is(#{c(main themeDark)}, #{c(main themeDarker)}, #{c(main themeMidnight)})';
 
-// -- BGs --
-// BD
+// Gradient fills across interactive surfaces, sweeps, indicators & controls
 .bd-toast,
-// Channels
-#{c(sidebar server channels link)}::before,
-#{c(sidebar server channels dragAfter)}::before,
-#{c(sidebar server channels dragAfter)}::after,
-#{c(sidebar server channels dragBefore)}::before,
-#{c(sidebar server channels dragBefore)}::after,
-#{c(sidebar server channels userOver)}::after,
-// Indicators
-#{c(sidebar server unreadBar old unread)}::after,
-#{c(sidebar server unreadBar old mention)}::after,
-// DMs
-#{c(sidebar private channels)} #{c(sidebar private channel)} #{c(sidebar private interactive)}#{c(sidebar private selected)}::before,
-// Special Channels
-#{c(membersPage actionButton)},
-// BARS
-// New Unreads bar
-#{c(sidebar server unreadBar bar)},
-// New Message Bar
-#{c(chat bar newMessages)},
-// Jump to Present
-#{c(chat bar jumpToPresent)}:hover,
-// HasMore
-#{c(chatForm hasMore)}:hover,
-// Text Autocomplete
-[aria-selected='true']#{c(popouts autocomplete clickable)} #{c(popouts autocomplete base)},
-[aria-disabled='false']#{c(popouts autocomplete clickable)} #{c(popouts autocomplete base)}:hover,
-// Badges
-#{c(badges number)},
-// Buttons
-#{c(button lookFilled)}#{c(button colorBrand)},
-#{c(button lookFilled)}#{c(button colorGreen)},
-#{c(button lookFilled)}#{c(button colorPrimary)},
-#{c(button new primary)},
-// Sliders
-#{c(slider slider)} #{c(slider barFill)},
-// Tooltip
-#{$dark} #{c(tooltips legacyTooltip)}#{c(tooltips legacyTooltipBrand)},
-// Servers
-#{c(guildList pillItem)},
-#{c(guildList iconBadge)}#{c(guildList participating)},
-#{c(guildList bottomButton)}#{c(guildList bottomButtonSelected)},
-// Server Settings
-#{c(guildSettings roles defaultPermsContainer)},
-// Search Bar
-#{c(header searchFilter)},
-#{c(header searchAnswer)},
-// Upload attachment
-#{c(chatForm uploadProgressBar)},
-// Media player
-#{c(media barGrabber)},
-#{c(media barProgress)},
-#{c(media barProgress)}::before,
-#{c(media barProgress)}::after,
-#{c(media bubble)},
-// Soundboard
-#{c(popouts soundboard picker)} #{c(popouts soundboard sound button button)},
-#{c(popouts soundboard picker)} #{c(popouts soundboard categoryIcon)}#{c(popouts soundboard categorySelected)},
-// Forums
-#{c(forums upload uploadIcon)},
-// Gif Picker
-#{c(popouts expressionPicker gif content)} #{c(popouts expressionPicker gif favoritesFade)}::after,
-#{c(popouts expressionPicker gif content)} #{c(popouts expressionPicker gif result)}[style*='background-color:'],
-// Group invite
-#{c(searchbar settings tag)},
-// Friend request button
-#{c(sidebar private friendRequestsButton)},
-// Sidebar
-#{c(tab item)}#{c(tab selected)}::after,
-#{c(sidebar server channels wrapper)}#{c(sidebar server channels selected)} #{c(sidebar server channels link)}::before,
-#{c(guildList iconWrapper)}#{c(guildList selected)} #{c(guildList homeWrapper)},
-#{c(guildList mention mention)},
-#{c(slider mini)} #{c(slider barFill)},
-#{c(notice colorBrand)},
-#{c(header tabBar)} #{c(header addFriend)},
-#{c(chat replying)}::before,
-#{c(chat ephemeral)}::before,
-#{c(embeds poll checkboxSelected)},
-#{c(settings card brand)} {
+#{dc(sidebarList)} #{dc(wrapper)}#{dc(modeSelected)} #{dc(link)}::before,
+#{dc(sidebarList)} #{dc(link)}#{dc(modeSelected)}::before,
+#{dc(sidebarList)} :is(#{dc(containerDragAfter)}, #{dc(containerDragBefore)}):is(::before, ::after),
+#{dc(sidebarList)} #{dc(containerUserOver)}::after,
+#{dc(sidebarList)} #{dc(wrapper)}:has(#{dc(link)}) #{dc(unread)},
+#{dc(sidebarList)} #{dc(bar)}:not(#{dc(hidden)}):is(:has(> #{dc(barText)}), :has(> #{dc(text)})),
+#{dc(privateChannels)} #{dc(interactive)}:is(#{dc(interactiveSelected)}, #{dc(selected)})::before,
+#{dc(privateChannels)} #{dc(friendRequestsButton)},
+#{dc(page)}:has(#{dc(mainTableContainer)}) #{dc(actionButton)},
+#{dc(newMessagesBar)},
+#{dc(jumpToPresentBar)}:hover,
+#{dc(hasMore)}:hover,
+#{dc(autocomplete)} #{dc(clickable)}[aria-selected='true'] #{dc(base)},
+#{dc(autocomplete)} #{dc(clickable)}[aria-disabled='false'] #{dc(base)}:hover,
+#{dc(numberBadge)},
+#{dc(lookFilled)}:is(#{dc(colorBrand)}, #{dc(colorGreen)}, #{dc(colorPrimary)}),
+#{dc-all(button, primary)},
+#{dc-all(button, active)},
+#{dc(slider)} #{dc(barFill)},
+#{dc(mini)} #{dc(barFill)},
+#{dc(switchIndicator)}:not([style*='background-color: rgba(0, 0, 0, 0.12)']),
+#{dc(pageButton)}#{dc(activeButton)},
+#{$themes-darks} #{dc(tooltip)}#{dc(tooltipBrand)},
+:is(#{dc(guilds)}, nav:has([data-list-id='guildsnav']), nav#{dc(wrapper)}:has(#{dc(tree)})) :is(
+  #{dc(listItem)} :is(#{dc(pill)}, #{dc(wrapper)}:has(> #{dc(item)})) #{dc(item)},
+  #{dc(iconBadge)}#{dc(isCurrentUserConnected)},
+  #{dc(mention)},
+  #{dc-all(wrapper, selected)} :is(#{dc(childWrapper)}, #{dc(childWrapperNoHoverBg)})
+),
+#{dc(circleIconButton)}#{dc(selected)},
+#{dc(searchFilter)},
+#{dc(searchAnswer)},
+#{dc(upload)} #{dc(progressBar)},
+:is(#{dc(attachment)}, #{dc(upload)}, #{dc(file)}) #{dc(progress)} #{dc(fill)},
+#{dc(mediaBarGrabber)},
+#{dc(mediaBarProgress)},
+#{dc(mediaBarProgress)}::before,
+#{dc(mediaBarProgress)}::after,
+#{dc(bubble)},
+#{dc(picker)}:has(#{dc(soundButtonWrapper)}) :is(#{dc(soundButton)}, #{dc(soundButtonRefresh)}),
+#{dc(picker)}:has(#{dc(soundButtonWrapper)}) #{dc(categoryIcon)}#{dc(selected)},
+#{dc(uploadIcon)},
+#{dc(contentWrapper)} #{dc(categoryFadeBlurple)}::after,
+#{dc(contentWrapper)} #{dc(result)}[style*='background-color:'],
+#{dc(popout)} #{dc(tagContainer)},
+#{dc(standardSidebarView)} #{dc(item)}#{dc(active)}::before,
+#{dc(top)} #{dc(item)}#{dc(selected)}::after,
+:is(#{dc(topPill)}, #{dc(side)}) #{dc-all(themed, item)}#{dc(selected)},
+#{dc(notice)}#{dc(colorBrand)},
+#{dc(tabBar)} #{dc(addFriend)}[aria-selected='true'],
+#{dc(replying)}::before,
+#{dc(mentioned)}::before,
+#{dc(ephemeral)}::before,
+#{dc(answerInner)} #{dc(checkboxSelected)},
+#{dc(checkboxOption)}[data-selected] #{dc(checkboxIndicator)},
+#{dc(cardBrand)} {
   background: $gradient !important;
 }
 
-// -- TEXT --
-// Members list
-#{c(memberList members)} #{c(memberList group)}:not([style*='color: rgb'], #MemberCount h3) span,
-// Category names
-#{c(sidebar sidebar)} #{c(sidebar server category container)} #{c(sidebar server category wrapper)} #{c(sidebar server category name)} #{c(sidebar server category nameText)},
-// DMs
-#{c(sidebar private channels)} #{c(sidebar private headerContainer)} #{c(sidebar private headerText)},
-// Settings
-#{c(tab headerText)} {
+// Gradient typography for Solunar v2 section labels
+#{dc(members)} #{dc(membersGroup)}:not([style*='color: rgb'], #MemberCount h3) span,
+#{dc(sidebarList)} #{dc(wrapperCommon)} #{dc(name)} :is(span, #{dc(overflow)}),
+#{dc(privateChannels)} #{dc(headerText)},
+#{dc(privateChannels)} #{dc(headerText)} > span,
+#{dc(standardSidebarView)} #{dc(sectionLabel)} #{dc(label)},
+#{dc(side)} #{dc(header)},
+#{dc(side)} #{dc(header)} > span {
   background-image: $gradient !important;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent !important;
 }
 
-// -- Spines --
-#{c(memberList members)} #{c(memberList group)}:not([style*='color: rgb']),
-#{c(sidebar sidebar)} #{c(sidebar server category container)} #{c(sidebar server category wrapper)} #{c(sidebar server category name)},
-#{c(sidebar private channels)} #{c(sidebar private headerContainer)} #{c(sidebar private headerText)},
-#{c(settings sidebar)} #{c(tab header)} {
-  &::before {
-    background: linear-gradient(to left, var(--gradient-color1) 50%, transparent) !important;
-  }
-  &::after {
-    background: linear-gradient(to right, var(--gradient-color1) 50%, transparent) !important;
-  }
+// Solunar v2 glowing vertical section accent ticks
+#{dc(members)} #{dc(membersGroup)}:not([style*='color: rgb'])::before,
+#{dc(sidebarList)} #{dc(wrapperCommon)} #{dc(name)}::before,
+#{dc(privateChannels)} #{dc(headerText)}::before,
+#{dc(standardSidebarView)} #{dc(sectionLabel)}::before,
+#{dc(side)} #{dc(header)}::before {
+  background: $gradient !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  box-shadow: 0 0 6px var(--gradient-color1) !important;
 }
 
-// Remove borders on pings
-#{c(badges number)} {
+// Badge & media bar polish
+#{dc(numberBadge)} {
   box-shadow: none !important;
 }
 
-#{c(media barWrapper)},
-#{c(media barProgress)},
-#{c(media barBuffer)} {
+:is(#{dc(mediaBarWrapper)}, #{dc(mediaBarProgress)}, #{dc(buffer)}) {
   border-radius: 3px;
 }
-#{c(media fakeEdges)}::before,
-#{c(media fakeEdges)}::after {
+
+#{dc(fakeEdges)}::before,
+#{dc(fakeEdges)}::after {
   content: unset;
 }
